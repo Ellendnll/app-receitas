@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+
+    <!-- VERDE PRINCIPAL SUAVE -->
+    <color name="green_primary">#5E7D5A</color>
+
+    <!-- VERDE ESCURO -->
+    <color name="green_dark">#355E3B</color>
+
+    <!-- VERDE CLARO -->
+    <color name="green_light">#A8C49A</color>
+
+    <!-- FUNDO CREME -->
+    <color name="background_beige">#F7F4EE</color>
+
+    <!-- BRANCO -->
+    <color name="white">#FFFFFF</color>
+
+    <!-- TEXTO -->
+    <color name="black">#2D2D2D</color>
+
+    <!-- CINZA -->
+    <color name="gray">#757575</color>
+
+</resources>

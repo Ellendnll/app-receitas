@@ -5,17 +5,40 @@ plugins {
 android {
     namespace = "com.example.appreceitas"
     compileSdk {
+
         version = release(36) {
             minorApiLevel = 1
         }
+
+        buildFeatures {
+
+            buildConfig = true
+        }
+
     }
 
     defaultConfig {
+
         applicationId = "com.example.appreceitas"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+
+        val spoonacularApiKey: String =
+            project.rootProject.file("local.properties")
+                .readLines()
+                .find {
+                    it.startsWith("SPOONACULAR_API_KEY=")
+                }
+                ?.substringAfter("=")
+                ?: ""
+
+        buildConfigField(
+            "String",
+            "SPOONACULAR_API_KEY",
+            "\"$spoonacularApiKey\""
+        )
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

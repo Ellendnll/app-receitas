@@ -14,6 +14,7 @@ import com.example.appreceitas.ui.details.DetailsActivity
 import com.example.appreceitas.R
 import com.example.appreceitas.ui.favorites.FavoritesActivity
 import com.example.appreceitas.ui.home.HomeActivity
+import com.example.appreceitas.BuildConfig
 
 class ResultsActivity : AppCompatActivity() {
 
@@ -47,12 +48,13 @@ class ResultsActivity : AppCompatActivity() {
             try {
 
                 val recipes =
+
                     RetrofitClient.api
                         .getRecipesByIngredients(
 
                             ingredients = ingredients,
 
-                            apiKey = "bd9efb3a8a344c50800129687a6c205d"
+                            apiKey = BuildConfig.SPOONACULAR_API_KEY
                         )
 
                 binding.recyclerRecipes.layoutManager =

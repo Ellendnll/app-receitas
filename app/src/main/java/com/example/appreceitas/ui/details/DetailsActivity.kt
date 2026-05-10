@@ -13,6 +13,7 @@ import com.example.appreceitas.databinding.ActivityDetailsBinding
 import com.example.appreceitas.model.Recipe
 import com.example.appreceitas.repository.FavoriteManager
 import kotlinx.coroutines.launch
+import com.example.appreceitas.BuildConfig
 
 
 class DetailsActivity : AppCompatActivity() {
@@ -48,7 +49,7 @@ class DetailsActivity : AppCompatActivity() {
 
                         id = recipeId,
 
-                        apiKey = "bd9efb3a8a344c50800129687a6c205d"
+                        apiKey = BuildConfig.SPOONACULAR_API_KEY
                     )
 
                 val favoriteManager =

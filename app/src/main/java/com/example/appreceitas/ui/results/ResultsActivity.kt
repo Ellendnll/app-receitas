@@ -15,6 +15,8 @@ import com.example.appreceitas.R
 import com.example.appreceitas.ui.favorites.FavoritesActivity
 import com.example.appreceitas.ui.home.HomeActivity
 import com.example.appreceitas.BuildConfig
+import com.example.appreceitas.repository.IngredientTranslator
+import com.example.appreceitas.repository.TranslationResult
 
 class ResultsActivity : AppCompatActivity() {
 
@@ -47,23 +49,69 @@ class ResultsActivity : AppCompatActivity() {
 
             try {
 
+                // TRADUZ INGREDIENTES
+                val translationResult =
+
+                    IngredientTranslator.translateIngredients(
+                        ingredients
+                    )
+
+                val translatedIngredients =
+                    translationResult.translatedIngredients
+
+                // MOSTRA INGREDIENTES INVÁLIDOS
+                if (
+                    translationResult.invalidIngredients.isNotEmpty()
+                ) {
+
+                    Toast.makeText(
+                        this@ResultsActivity,
+
+                        "Ingredientes não reconhecidos: ${
+                            translationResult.invalidIngredients
+                                .joinToString(", ")
+                        }",
+
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+
+                // EVITA BUSCA VAZIA
+                if (translatedIngredients.isEmpty()) {
+
+                    binding.progressBar.visibility =
+                        android.view.View.GONE
+
+                    Toast.makeText(
+                        this@ResultsActivity,
+                        "Nenhum ingrediente válido encontrado",
+                        Toast.LENGTH_LONG
+                    ).show()
+
+                    return@launch
+                }
+
+                // BUSCA RECEITAS
                 val recipes =
 
                     RetrofitClient.api
                         .getRecipesByIngredients(
 
-                            ingredients = ingredients,
+                            ingredients =
+                                translatedIngredients,
 
-                            apiKey = BuildConfig.SPOONACULAR_API_KEY
+                            apiKey =
+                                BuildConfig
+                                    .SPOONACULAR_API_KEY
                         )
 
                 binding.recyclerRecipes.layoutManager =
-                    LinearLayoutManager(this@ResultsActivity)
+                    LinearLayoutManager(
+                        this@ResultsActivity
+                    )
 
                 binding.recyclerRecipes.adapter =
                     RecipeAdapter(recipes) { recipe ->
-
-
 
                         val intent = Intent(
                             this@ResultsActivity,
@@ -88,8 +136,8 @@ class ResultsActivity : AppCompatActivity() {
 
                 Toast.makeText(
                     this@ResultsActivity,
-                    "Erro ao buscar receitas",
-                    Toast.LENGTH_SHORT
+                    "Erro: ${e.message}",
+                    Toast.LENGTH_LONG
                 ).show()
 
                 e.printStackTrace()

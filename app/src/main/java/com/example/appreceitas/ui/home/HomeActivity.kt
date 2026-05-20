@@ -35,13 +35,13 @@ class HomeActivity : AppCompatActivity() {
         // BOTÃO ADICIONAR
         binding.buttonAdd.setOnClickListener {
 
-            val ingredient =
+            val input =
                 binding.editIngredient.text
                     .toString()
                     .trim()
 
             // Verifica se está vazio
-            if (ingredient.isEmpty()) {
+            if (input.isEmpty()) {
 
                 Toast.makeText(
                     this,
@@ -51,25 +51,80 @@ class HomeActivity : AppCompatActivity() {
 
             } else {
 
-                // Evita ingredientes repetidos
-                if (ingredientsList.contains(ingredient)) {
+                // Divide ingredientes por vírgula
+                val ingredients =
+
+                    input.split(",")
+
+                        .map { ingredient ->
+
+                            ingredient.trim()
+                        }
+
+                        .filter { ingredient ->
+
+                            ingredient.isNotEmpty()
+                        }
+
+                var addedCount = 0
+
+                val repeatedIngredients =
+                    mutableListOf<String>()
+
+                // Processa cada ingrediente
+                ingredients.forEach { ingredient ->
+
+                    // Evita repetidos
+                    if (
+                        !ingredientsList.contains(
+                            ingredient
+                        )
+                    ) {
+
+                        ingredientsList.add(
+                            ingredient
+                        )
+
+                        addedCount++
+
+                    } else {
+
+                        repeatedIngredients.add(
+                            ingredient
+                        )
+                    }
+                }
+
+                // Atualiza chips
+                updateIngredientsChips()
+
+                // Limpa campo
+                binding.editIngredient.text?.clear()
+
+                // Feedback de sucesso
+                if (addedCount > 0) {
 
                     Toast.makeText(
                         this,
-                        "Ingrediente já adicionado",
+
+                        "$addedCount ingrediente(s) adicionado(s)",
+
                         Toast.LENGTH_SHORT
                     ).show()
+                }
 
-                } else {
+                // Feedback ingredientes repetidos
+                if (repeatedIngredients.isNotEmpty()) {
 
-                    // Adiciona ingrediente
-                    ingredientsList.add(ingredient)
+                    Toast.makeText(
+                        this,
 
-                    // Atualiza chips
-                    updateIngredientsChips()
+                        "Já adicionados: ${
+                            repeatedIngredients.joinToString(", ")
+                        }",
 
-                    // Limpa campo
-                    binding.editIngredient.text.clear()
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }
